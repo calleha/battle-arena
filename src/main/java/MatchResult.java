@@ -46,4 +46,5 @@ public class MatchResult {
     public String getComputerCharacter() { return computerCharacter; }
     public String getWinnerName()        { return winnerName; }
     public int    getRounds()            { return rounds; }
+    public LocalDateTime getDate()       { return date; }
 }
