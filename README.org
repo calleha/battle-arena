@@ -18,8 +18,10 @@ Below is a todo-list of features to be added.
 ** TODO Write unit tests for Server-Client communication
 
 * Low priority TODOs
-** TODO Add color output -> Cosmetic
-** TODO Add sound effects -> Cosmetic
+** DONE Add color output -> TextColor
+** DONE Add sound effects -> SoundManager
+** TODO random.nextBool() ? play(BASIC_ATTACK_SOUND) : play(BASIC_ATTACK_SOUND2)
+** TODO playHeal() on buffs
 ** TODO Add license
 ** TODO Refactor code
 
