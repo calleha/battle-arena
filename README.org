@@ -11,11 +11,6 @@ This is simple turn-based battle game between the player and the computer, for a
 
 Below is a todo-list of features to be added.
 
-* Low priority TODOs
-** DONE Add color output -> TextColor
-** DONE Add sound effects -> SoundManager
-** TODO random.nextBool() ? play(BASIC_ATTACK_SOUND) : play(BASIC_ATTACK_SOUND2)
-** TODO playHeal() on buffs
 ** TODO Add license
 ** TODO Refactor code
 
