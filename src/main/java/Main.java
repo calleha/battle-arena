@@ -1,10 +1,8 @@
 import java.util.Scanner;
 import java.io.IOException;
-import java.util.Random;
 
 public class Main {
     private static final Scanner scanner = new Scanner(System.in);
-    private static Random random = new Random();
     
     public static void main(String[] args) {
 
@@ -20,7 +18,7 @@ public class Main {
 	    String type = scanner.nextLine();
 	    GameCharacter player = GameHandler.create(type, name);
 
-	    GameCharacter computer = GameHandler.create(computerChoice(), "Computer");
+	    GameCharacter computer = GameHandler.create(GameHandler.computerChoice(), "Computer");
 	    Game game = new Game(player, computer, scanner);
 	    game.start();
 
@@ -34,14 +32,5 @@ public class Main {
 	} while (!scanner.nextLine().equalsIgnoreCase("n"));
 
 	FileHandler.showHistory();
-    }
-    
-    public static String computerChoice() {
-	int computerChoice = random.nextInt(3);
-	return switch (computerChoice) {
-	    case 1 -> "MAGE";
-	    case 2 -> "TITAN";
-	    default -> "WARRIOR";
-	};
     }
 }
