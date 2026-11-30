@@ -30,11 +30,11 @@ public class FileHandler {
 
     public static void showHistory() {
 	List<String> matchHistory = readHistory();
-	long match = 1;
-	System.out.println("------------------------------------------------Previous Games------------------------------------------------");
+	long match = 0;
+	System.out.println("--------------------------------------------Previous Games--------------------------------------------");
 	for (String line : matchHistory) {
-	    System.out.printf("%d - %s\n", match, line);
 	    match++;
+	    System.out.printf("%d - %s\n", match, line);
 	}
     }
 }

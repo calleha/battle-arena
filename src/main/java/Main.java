@@ -1,5 +1,6 @@
 import java.util.Scanner;
 import java.io.IOException;
+import java.time.LocalDateTime;
 
 public class Main {
     private static final Scanner scanner = new Scanner(System.in);
@@ -29,7 +30,7 @@ public class Main {
 
 	    MatchResult result = new MatchResult(
 		name, player.getCharacterType(), computer.getCharacterType(),
-		game.getWinner().getName(), game.getRoundCount());
+		game.getWinner().getName(), game.getRoundCount(), LocalDateTime.now());
 	    client.sendResult(result);
 	    System.out.println(result.toString());
 	    
