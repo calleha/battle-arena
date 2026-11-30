@@ -21,7 +21,7 @@ public class Game {
 
     public void start() {
         isPlayerTurn = random.nextBoolean();
-	roundCount = 1;
+	roundCount = 0;
         gameLoop();
     }
 
@@ -35,11 +35,11 @@ public class Game {
     }
 
     public void playerTurn() {
+	roundCount++;
         System.out.println("\n------------Round " + roundCount + "------------" +
 			   "\n\nChoose your action:\n1. Attack (default)\n2. Heal (" + player.getHealCost() +
 			   " MP)\n3. Special (" + player.getSpecialCost() + " MP)");
 	playerTurn2();
-	roundCount++;
     }
 
     public void playerTurn2() {

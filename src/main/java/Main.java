@@ -19,11 +19,10 @@ public class Main {
 	    
 	    try { type = CharacterType.valueOf(scanner.nextLine().trim().toUpperCase()); }
 	    catch (IllegalArgumentException | NullPointerException e) {
-		System.out.println("No character chosen, proceeding as " + type);
+		System.out.println("No character chosen; proceeding as " + type);
 	    }
 	    
 	    GameCharacter player = GameHandler.create(type, name);
-
 	    GameCharacter computer = GameHandler.create(GameHandler.computerChoice(), "Computer");
 	    Game game = new Game(player, computer, scanner);
 	    game.start();

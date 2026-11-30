@@ -5,7 +5,9 @@ import java.io.IOException;
 import java.util.List;
 
 public class FileHandler {
-    private static final Path filePath = Path.of("match_history");
+    private static Path filePath = Path.of("match_history");
+    
+    static synchronized void setFilePath(Path path) { filePath = path; }
 
     public static synchronized void saveMatch(MatchResult result) {
 	try {
