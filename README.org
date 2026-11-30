@@ -12,8 +12,8 @@ This is simple turn-based battle game between the player and the computer, for a
 Below is a todo-list of features to be added.
 
 * Important TODOs
-** TODO Move computerChoice() from Main to GameHandler
-** TODO Change characterType strings to Enum
+** DONE Move computerChoice() from Main to GameHandler
+** DONE Change characterType strings to Enum
 ** TODO Write unit tests for game methods
 ** TODO Write unit tests for Server-Client communication
 
@@ -38,7 +38,7 @@ Classes:
 
 ** Interface: SkillTypes
 
-** Enum: GameCharacterType
+** Enum: CharacterType
 
 ** GameHandler
 
@@ -48,7 +48,9 @@ Classes:
 
 ** FileHandler
 
-** Cosmetic
+** SoundManager
+
+** TextColor
 
 ** Server
 

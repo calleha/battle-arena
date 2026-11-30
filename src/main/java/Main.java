@@ -11,11 +11,17 @@ public class Main {
 	Client client = new Client("localhost", 5000);
 
 	System.out.print("Write the name of your character: ");
-	String name = scanner.nextLine();
+	String name = scanner.nextLine().trim();
 
 	do {
 	    System.out.println("Choose your character: WARRIOR (default) | MAGE | TITAN");
-	    String type = scanner.nextLine();
+	    CharacterType type = CharacterType.WARRIOR;
+	    
+	    try { type = CharacterType.valueOf(scanner.nextLine().trim().toUpperCase()); }
+	    catch (IllegalArgumentException | NullPointerException e) {
+		System.out.println("No character chosen, proceeding as " + type);
+	    }
+	    
 	    GameCharacter player = GameHandler.create(type, name);
 
 	    GameCharacter computer = GameHandler.create(GameHandler.computerChoice(), "Computer");
