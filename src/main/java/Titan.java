@@ -7,8 +7,12 @@ public class Titan extends GameCharacter {
 	if (user.getMp() >= 20) {
 	    user.setMaxDamage(user.getMaxDamage() + 4);
 	    user.setMp(user.getMp() - 20);
-	    System.out.println(user.getName() + "'s max damage increased by 4!");
-	} else System.out.println(user.getName() + " doesn't have enough MP!");
+
+	    SoundManager.playHeal();
+	    
+	    System.out.println(TextColor.GREEN + user.getName() + TextColor.YELLOW + "'s max damage " +
+                               TextColor.PURPLE + "increased by 4" + TextColor.YELLOW + "!" + TextColor.RESET);
+	} else System.out.println(TextColor.GREEN + user.getName() + TextColor.RED + " doesn't have enough MP!" + TextColor.RESET);
     }
 
     @Override

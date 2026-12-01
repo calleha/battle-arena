@@ -11,16 +11,22 @@ public class Main {
 	catch (IOException e) { System.err.println("Could not start server: " + e.getMessage()); }
 	Client client = new Client("localhost", 5000);
 
-	System.out.print("Write the name of your character: ");
+	System.out.println(TextColor.CYAN + "\n=================================" +
+                           "\n          BATTLE ARENA" +
+                           "\n=================================\n" + TextColor.RESET);
+	
+	System.out.print(TextColor.GREEN + "Write the name of your character: " + TextColor.RESET);
 	String name = scanner.nextLine().trim();
 
 	do {
-	    System.out.println("Choose your character: WARRIOR (default) | MAGE | TITAN");
+	    System.out.println(TextColor.GREEN + "Choose your character: " +
+                               TextColor.YELLOW + "WARRIOR (default) | MAGE | TITAN" + TextColor.RESET);
 	    CharacterType type = CharacterType.WARRIOR;
 	    
 	    try { type = CharacterType.valueOf(scanner.nextLine().trim().toUpperCase()); }
 	    catch (IllegalArgumentException | NullPointerException e) {
-		System.out.println("No character chosen; proceeding as " + type);
+		System.out.println(TextColor.RED + "No character chosen; proceeding as " +
+				   TextColor.YELLOW + type + TextColor.RESET);
 	    }
 	    
 	    GameCharacter player = GameHandler.create(type, name);
@@ -32,9 +38,10 @@ public class Main {
 		name, player.getCharacterType(), computer.getCharacterType(),
 		game.getWinner().getName(), game.getRoundCount(), LocalDateTime.now());
 	    client.sendResult(result);
-	    System.out.println(result.toString());
+	    System.out.println(TextColor.CYAN + "Match result: " + TextColor.WHITE + result.toString() +
+			       TextColor.RESET);
 	    
-	    System.out.print("Begin new game? (Y/n) ");
+	    System.out.print(TextColor.GREEN + "\nBegin new game? (Y/n) " + TextColor.RESET);
 	} while (!scanner.nextLine().equalsIgnoreCase("n"));
 
 	FileHandler.showHistory();

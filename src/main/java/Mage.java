@@ -8,8 +8,12 @@ public class Mage extends GameCharacter {
 	    int damage = user.getMaxDamage() + 8;
 	    target.setHp(target.getHp() - damage);
 	    user.setMp(user.getMp() - 15);
-	    System.out.println(user.getName() + " hits for " + damage + " damage!");
-	} else System.out.println(user.getName() + " doesn't have enough MP!");
+
+	    SoundManager.playMagicAttack();
+
+	    System.out.println(TextColor.GREEN + user.getName() + TextColor.YELLOW + " hits for " +
+                               TextColor.PURPLE + damage + " damage" + TextColor.YELLOW + "!" + TextColor.RESET);
+	} else System.out.println(TextColor.GREEN + user.getName() + TextColor.RED + " doesn't have enough MP!" + TextColor.RESET);
     }
 
     @Override

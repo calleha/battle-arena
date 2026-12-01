@@ -11,11 +11,6 @@ This is simple turn-based battle game between the player and the computer, for a
 
 Below is a todo-list of features to be added.
 
-* Low priority TODOs
-** DONE Add color output -> TextColor
-** DONE Add sound effects -> SoundManager
-** TODO random.nextBool() ? play(BASIC_ATTACK_SOUND) : play(BASIC_ATTACK_SOUND2)
-** TODO playHeal() on buffs
 ** TODO Add license
 ** TODO Refactor code
 
@@ -24,30 +19,64 @@ Below is a todo-list of features to be added.
 Classes:
 
 ** Main
+Program loop: calls the various features and creates objects for the game
+
+Before loop:
+- Server object created, server starts
+- Client object created
+- Player name input
+
+Loop:
+- Player character select
+- Player character object created
+- Computer character object created
+- Game object created, game starts
+- MatchResult object created, sent to server, also printed
+- Prompt to continue or break loop
+
+After loop:
+- History read from file and printed
+  
+** GameHandler
+Handles character creation
 
 ** GameCharacter
+General character object and shared methods
+
 *** Mage
+Unique action: magic attack
 *** Warrior
+Unique action: attack debuff
 *** Titan
+Unique action: attack buff
 
 ** Interface: SkillTypes
+Provides the three actions available during a turn:
+Attack, Heal, Special
 
 ** Enum: CharacterType
-
-** GameHandler
+Replaces strings while selecting a character
 
 ** Game
+Contains game logic including the game loop, turn logic and win calculation
 
 ** MatchResult
+Result object and conversion methods for sending and displaying results
 
 ** FileHandler
+Methods for file read/write
 
 ** SoundManager
+Methods for sound playback
 
 ** TextColor
+Color strings
 
 ** Server
-
-** Client
+Listens for Client and hands it to ClientHandler on a virtual thread
 
 ** ClientHandler
+Receives a string from Client, calls FileHandler to save and sends back "OK" to Client
+
+** Client
+Provides a method to send a MatchResult object to Server as a string; waits for "OK" from Server

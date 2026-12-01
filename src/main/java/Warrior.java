@@ -7,8 +7,12 @@ public class Warrior extends GameCharacter {
 	if (user.getMp() >= 20) {
 	    target.setMaxDamage(target.getMaxDamage() - 3);
 	    user.setMp(user.getMp() - 20);
-	    System.out.println(target.getName() + "'s max damage decreased by 3!");
-	} else System.out.println(user.getName() + " doesn't have enough MP!");
+
+	    SoundManager.playHeal();
+	    
+	    System.out.println(TextColor.RED + target.getName() + TextColor.YELLOW + "'s max damage " +
+                               TextColor.PURPLE + "decreased by 3" + TextColor.YELLOW + "!" + TextColor.RESET);
+	} else System.out.println(TextColor.GREEN + user.getName() + TextColor.RED + " doesn't have enough MP!" + TextColor.RESET);
     }
 
     @Override
