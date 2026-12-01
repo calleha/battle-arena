@@ -10,7 +10,7 @@ public class Warrior extends GameCharacter {
 
 	    SoundManager.playHeal();
 	    
-	    System.out.println(TextColor.GREEN + target.getName() + TextColor.YELLOW + "'s max damage " +
+	    System.out.println(TextColor.RED + target.getName() + TextColor.YELLOW + "'s max damage " +
                                TextColor.PURPLE + "decreased by 3" + TextColor.YELLOW + "!" + TextColor.RESET);
 	} else System.out.println(TextColor.GREEN + user.getName() + TextColor.RED + " doesn't have enough MP!" + TextColor.RESET);
     }
