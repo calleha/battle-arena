@@ -25,7 +25,7 @@ public class Client {
 	    in.readLine();
 
 	} catch (SocketTimeoutException e) {
-	    System.err.println("Server timed out while sending result: " + e.getMessage());
+	    System.err.println("No response from server: " + e.getMessage());
 	} catch (IOException e) {
 	    System.err.println("Could not send result: " + e.getMessage());
 	}
