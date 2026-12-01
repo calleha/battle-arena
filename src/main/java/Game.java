@@ -27,7 +27,7 @@ public class Game {
                            " the " + player.getCharacterType() + TextColor.CYAN + "  VS  " +
                            TextColor.RED + computer.getName() + TextColor.YELLOW +
                            " the " + computer.getCharacterType() + TextColor.RESET);
-        System.out.println(TextColor.CYAN + (isPlayerTurn ? "You go first!" : "Computer goes first!") + TextColor.RESET);
+        System.out.println(TextColor.CYAN + (isPlayerTurn ? player.getName() : computer.getName()) + " goes first!" + TextColor.RESET);
 	
         gameLoop();
     }
@@ -54,17 +54,17 @@ public class Game {
                            TextColor.GREEN + "\n\nChoose your action:" + TextColor.RESET +
                            "\n" + TextColor.YELLOW + "1." + TextColor.RESET + " Attack (default)" +
                            "\n" + TextColor.YELLOW + "2." + TextColor.RESET + " Heal (" +
-                           TextColor.PURPLE + player.getHealCost() + " MP" + TextColor.RESET + ")" +
+                           TextColor.CYAN + player.getHealCost() + " MP" + TextColor.RESET + ")" +
                            "\n" + TextColor.YELLOW + "3." + TextColor.RESET + " Special (" +
-                           TextColor.PURPLE + player.getSpecialCost() + " MP" + TextColor.RESET + ")");
+                           TextColor.CYAN + player.getSpecialCost() + " MP" + TextColor.RESET + ")");
 	playerTurn2();
     }
 
     public void playerTurn2() {
 	System.out.println("\nYour HP: " + TextColor.GREEN + player.getHp() + TextColor.RESET +
                            "  Computer HP: " + TextColor.RED + computer.getHp() + TextColor.RESET +
-                           "\nYour MP: " + TextColor.PURPLE + player.getMp() + TextColor.RESET +
-                           "  Computer MP: " + TextColor.PURPLE + computer.getMp() + TextColor.RESET);
+                           "\nYour MP: " + TextColor.CYAN + player.getMp() + TextColor.RESET +
+                           "  Computer MP: " + TextColor.CYAN + computer.getMp() + TextColor.RESET);
         System.out.print(TextColor.GREEN + "> " + TextColor.RESET);
 	String action = input.nextLine();
 	switch (action) {
